@@ -23,7 +23,7 @@ QUIET ?=
 QUIET_FLAGS = $(if $(QUIET),-q,)
 NEXTEST_QUIET = $(if $(QUIET),--status-level none --final-status-level fail,)
 
-.PHONY: start run build build_test build_debug release fmt fmt_check lint lint_test check clean sweep test test_rust test_golden store_golden profile-stress view-stress
+.PHONY: start run build build_test build_debug release fmt fmt_check lint lint_test check clean sweep test test_rust test_golden store_golden store_golden_linux profile-stress view-stress
 
 # The golden snapshot pytest run, shared by `test` and `test_golden`.
 GOLDEN_CMD = uv run --no-project --with "pyte==0.8.2" --with "rich==15.0.0" --with pytest --with pytest-timeout --with pytest-xdist \
@@ -92,6 +92,10 @@ test_golden: build_test ## Golden snapshot tests
 
 store_golden: build_test ## Regenerate golden snapshots (all scenarios)
 	uv run --no-project --with "pyte==0.8.2" --with "rich==15.0.0" python client-e2e/store_golden.py --all
+
+GOLDEN_SCENARIOS ?=
+store_golden_linux:    ## Regenerate goldens in a Linux container (the harness needs a Unix PTY); pass GOLDEN_SCENARIOS="a/b c/d" for a subset
+	bash scripts/store_golden_linux.sh $(GOLDEN_SCENARIOS)
 
 STRESS_OUT ?= profile.stress.json
 

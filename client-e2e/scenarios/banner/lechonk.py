@@ -15,9 +15,7 @@ handshake = {
     }
 }
 screen_contains = ("mistral-large-3[medium]",)
-expected_clipboard = (
-    "Mistral Vibe v0.0.0-eval\nmistral-large-3[medium]\nType /help for more information"
-)
+expected_clipboard = "Mistral Vibe (Community Edition) v0.0.0-eval\nmistral-large-3[medium]\nType /help for more information"
 
 # Settle a banner frame with Shift+Tab, then copy the whole banner.
 timeline: Timeline = [_SHIFT_TAB, take_snapshot(), _SELECT, take_snapshot()]
