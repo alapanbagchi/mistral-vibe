@@ -1,8 +1,10 @@
 //! Welcome banner: the model label and the model-driven cat sprite.
 
+use ratatui::style::Modifier;
 use serde_json::{json, Value};
 use vibe_rs::ui::banner::petit_chat::{CatVariant, PetitChat};
 use vibe_rs::ui::banner::Banner;
+use vibe_rs::ui::theme;
 use vibe_rs::utils::startup_cache::StartupConfig;
 
 fn runtime(display_name: &str, thinking: &str, extra: Value) -> Value {
@@ -131,7 +133,10 @@ fn every_cat_keeps_the_text_at_column_14() {
             "{model}"
         );
         let info: String = text(&banner, &config)[1].chars().skip(14).collect();
-        assert!(info.starts_with("Mistral Vibe"), "{model}: {info}");
+        assert!(
+            info.starts_with("Mistral Vibe (Community Edition) v"),
+            "{model}: {info}"
+        );
     }
 }
 
@@ -231,4 +236,41 @@ fn a_variant_switch_replays_a_round_for_the_new_sprite() {
     cat.restart();
     play_round(&mut cat);
     assert_eq!(cat.render(), chonk_start);
+}
+
+#[test]
+fn the_info_row_names_the_community_edition_in_brand_orange() {
+    let config = config("Medium", "off", json!({}));
+    let lines = Banner::default().view(&config, None, 120);
+    let row = &lines.lines()[1];
+    assert_eq!(row.spans[1].content, "Mistral Vibe (Community Edition)");
+    assert_eq!(row.spans[1].style.fg, Some(theme::ORANGE));
+    assert!(row.spans[1].style.add_modifier.contains(Modifier::BOLD));
+    assert!(row.spans[2].content.starts_with(" v"));
+    assert_eq!(row.spans[2].style.fg, Some(theme::foreground()));
+}
+
+#[test]
+fn a_title_too_wide_beside_the_cat_stacks_the_info_under_it() {
+    let config = config("Medium", "off", json!({}));
+    let banner = Banner::default();
+    let beside = banner.view(&config, None, 120);
+    // The cat's columns plus the info row, which is widest on the title.
+    let cat_cols = beside.lines()[1].spans[0].content.chars().count();
+    let info: usize = beside.lines()[1]
+        .spans
+        .iter()
+        .skip(1)
+        .map(|span| span.content.chars().count())
+        .sum();
+    assert_eq!(beside.lines().len(), 4);
+    let fits = (cat_cols + info) as u16;
+    assert_eq!(banner.view(&config, None, fits).lines().len(), 4);
+    // One column narrower paints the cat, a gap and the info rows.
+    let stacked = banner.view(&config, None, fits - 1);
+    assert_eq!(stacked.lines().len(), 8);
+    assert_eq!(
+        stacked.lines()[5].spans[0].content,
+        "Mistral Vibe (Community Edition)"
+    );
 }
