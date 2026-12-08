@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Mistral Vibe</title>
+<link rel="stylesheet" href="assets/styles.css">
+<script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+<p id="boot" class="boot">Connecting to this host…</p>
+<div id="app" hidden>
+  <header class="header" data-slot="header"></header>
+  <nav class="sidebar" data-slot="sidebar" aria-label="Sessions"></nav>
+  <main class="transcript" data-slot="transcript" aria-live="polite"></main>
+  <form class="composer" data-slot="composer"></form>
+  <div class="dialog" data-slot="dialog"></div>
+  <p class="notice" data-slot="notice" role="status"></p>
+</div>
+
+<template id="entry-message">
+  <article class="entry entry-message">
+    <p class="entry-role" data-field="role"></p>
+    <div class="entry-text" data-field="text"></div>
+  </article>
+</template>
+<template id="entry-reasoning">
+  <article class="entry entry-reasoning">
+    <details>
+      <summary>Thinking</summary>
+      <div class="entry-text" data-field="text"></div>
+    </details>
+  </article>
+</template>
+<template id="entry-effect">
+  <article class="entry entry-effect">
+    <p class="entry-title" data-field="title"></p>
+    <pre class="entry-output" data-field="output"></pre>
+  </article>
+</template>
+<template id="entry-callback">
+  <article class="entry entry-callback">
+    <p class="entry-title" data-field="title"></p>
+    <p class="entry-state" data-field="state"></p>
+  </article>
+</template>
+<template id="entry-checkpoint">
+  <article class="entry entry-checkpoint">
+    <p class="entry-text" data-field="text"></p>
+  </article>
+</template>
+<template id="entry-notice">
+  <article class="entry entry-notice">
+    <p class="entry-text" data-field="text"></p>
+  </article>
+</template>
+<template id="entry-agent_result">
+  <article class="entry entry-agent-result">
+    <p class="entry-title" data-field="title"></p>
+    <div class="entry-text" data-field="text"></div>
+  </article>
+</template>
+</body>
+</html>
