@@ -26,6 +26,8 @@ PLUGIN_STAGING_DIR = GlobalPath(lambda: VIBE_HOME.path / "plugin-staging")
 # The working folders of projectless sessions, never trusted.
 SCRATCH_DIR = GlobalPath(lambda: VIBE_HOME.path / "scratch")
 TRUSTED_FOLDERS_FILE = GlobalPath(lambda: VIBE_HOME.path / "trusted_folders.toml")
+# The web host's access token, created owner-only the first time it serves.
+WEB_TOKEN_FILE = GlobalPath(lambda: VIBE_HOME.path / "web" / "token")
 LOG_DIR = GlobalPath(lambda: VIBE_HOME.path / "logs")
 LOG_FILE = GlobalPath(lambda: VIBE_HOME.path / "logs" / "vibe.log")
 CACHE_FILE = GlobalPath(lambda: VIBE_HOME.path / "cache.toml")

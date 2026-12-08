@@ -21,17 +21,17 @@ def client_surface(entrypoint: AgentEntrypoint) -> ClientSurface:
     """The surface whose block a session's prompt ends with.
 
     The terminal UI and Vibe Desktop each get their own. ACP editors, headless
-    runs and unidentified clients render the text in ways Vibe does not know,
-    so they get the neutral block. Core holds its prompt for the Session's
-    life, so a session resumed on another surface keeps the block it started
-    with.
+    runs, the browser client and unidentified clients render the text in ways
+    Vibe does not describe yet, so they get the neutral block. Core holds its
+    prompt for the Session's life, so a session resumed on another surface
+    keeps the block it started with.
     """
     match entrypoint:
         case "cli":
             return "cli"
         case "desktop":
             return "desktop"
-        case "acp" | "programmatic" | "unknown":
+        case "acp" | "programmatic" | "web" | "unknown":
             return "neutral"
 
 
