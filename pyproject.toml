@@ -177,6 +177,7 @@ features = ["extension-module"]
 vibe = "vibe.cli.launcher:main"
 vibe-acp = "vibe.acp.entrypoint:main"
 vibe-app-server = "vibe.app_server.stdio:main"
+vibe-web = "vibe.app_server.web.entrypoint:main"
 
 [tool.uv]
 constraint-dependencies = [

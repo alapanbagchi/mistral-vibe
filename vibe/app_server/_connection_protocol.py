@@ -33,7 +33,7 @@ type CallbackKind = Literal["approval", "user_input", "connector_auth"]
 type ClientToolCapability = Literal[
     "filesystem/read", "filesystem/write", "terminal", "tools/call"
 ]
-type TransportKind = Literal["in_process", "stdio"]
+type TransportKind = Literal["in_process", "stdio", "websocket"]
 
 
 class ClientToolMethod(StrEnum):
